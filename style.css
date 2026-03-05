@@ -1,8 +1,14 @@
 @import "node_modules/ol/ol.css";
 
-html, body {
+* {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
   height: 100%;
+  width: 100%;
 }
 
 #map {
@@ -19,7 +25,9 @@ html, body {
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.2);
   z-index: 1000;
-  min-width: 180px;
+  min-width: 200px;
+  max-height: 80vh;
+  overflow-y: auto;
 }
 
 .layer-switcher-header {
@@ -50,7 +58,68 @@ html, body {
   background-color: #ecf0f1;
 }
 
-.layer-item input[type="radio"] {
+.layer-item input[type="radio"],
+.layer-item input[type="checkbox"] {
   margin-right: 8px;
   cursor: pointer;
+}
+
+.ol-popup {
+  position: absolute;
+  background-color: white;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #cccccc;
+  bottom: 12px;
+  left: -50px;
+  min-width: 200px;
+  z-index: 1001;
+}
+
+.ol-popup:after, .ol-popup:before {
+  top: 100%;
+  border: solid transparent;
+  content: " ";
+  height: 0;
+  width: 0;
+  position: absolute;
+  pointer-events: none;
+}
+
+.ol-popup:after {
+  border-top-color: white;
+  border-width: 10px;
+  left: 48px;
+  margin-left: -10px;
+}
+
+.ol-popup:before {
+  border-top-color: #cccccc;
+  border-width: 11px;
+  left: 48px;
+  margin-left: -11px;
+}
+
+.ol-popup-closer {
+  text-decoration: none;
+  position: absolute;
+  top: 2px;
+  right: 8px;
+  color: #333;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.ol-popup-closer:hover {
+  color: #e74c3c;
+}
+
+.ol-popup-closer:after {
+  content: "✖";
+}
+
+.ol-popup-content {
+  font-size: 14px;
+  font-family: Arial, sans-serif;
 }
